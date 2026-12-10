@@ -1,0 +1,614 @@
+[
+    {
+        "id": "1f6c818c0456a070",
+        "type": "tab",
+        "label": "Flow 2",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "37a60b07f0798c06",
+        "type": "ui-gauge",
+        "z": "1f6c818c0456a070",
+        "name": "",
+        "group": "ad03b3540ab4cfce",
+        "order": 3,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 4,
+        "height": 5,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Température",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "°C",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "4",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "7",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "60",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 890,
+        "y": 160,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "771f71f02452531d",
+        "type": "ui-gauge",
+        "z": "1f6c818c0456a070",
+        "name": "",
+        "group": "ad03b3540ab4cfce",
+        "order": 2,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 4,
+        "height": 5,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Humidité",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "%",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "4",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "7",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "100",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 900,
+        "y": 240,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "8ad0b12b8f310536",
+        "type": "ui-gauge",
+        "z": "1f6c818c0456a070",
+        "name": "",
+        "group": "ad03b3540ab4cfce",
+        "order": 1,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 4,
+        "height": 5,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Poids",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "kg",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "4",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "7",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": 10,
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 890,
+        "y": 300,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "e0fa13bf50f4ddac",
+        "type": "mqtt in",
+        "z": "1f6c818c0456a070",
+        "name": "",
+        "topic": "groupe13/ruche/1/mesures",
+        "qos": "0",
+        "datatype": "json",
+        "broker": "419b8927f8f9f43c",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 130,
+        "y": 60,
+        "wires": [
+            [
+                "0c7af18e1fcd916c"
+            ]
+        ]
+    },
+    {
+        "id": "3edd5578a7798e21",
+        "type": "mqtt in",
+        "z": "1f6c818c0456a070",
+        "name": "",
+        "topic": "groupe13/ruche/1/alerte",
+        "qos": "2",
+        "datatype": "utf8",
+        "broker": "419b8927f8f9f43c",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 120,
+        "y": 260,
+        "wires": [
+            [
+                "d417fa9779a71b46"
+            ]
+        ]
+    },
+    {
+        "id": "26eddf1771f2a847",
+        "type": "mqtt out",
+        "z": "1f6c818c0456a070",
+        "name": "",
+        "topic": "groupe13/ruche/1/ventilateur",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "419b8927f8f9f43c",
+        "x": 780,
+        "y": 540,
+        "wires": []
+    },
+    {
+        "id": "c8ef86113f77be6c",
+        "type": "change",
+        "z": "1f6c818c0456a070",
+        "name": "Extraire temp",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.temp",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 650,
+        "y": 160,
+        "wires": [
+            [
+                "37a60b07f0798c06"
+            ]
+        ]
+    },
+    {
+        "id": "f7b5d955091e04b7",
+        "type": "change",
+        "z": "1f6c818c0456a070",
+        "name": "Extraire hum",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.hum",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 650,
+        "y": 240,
+        "wires": [
+            [
+                "771f71f02452531d"
+            ]
+        ]
+    },
+    {
+        "id": "1e70597c888a9567",
+        "type": "change",
+        "z": "1f6c818c0456a070",
+        "name": "Extraire poids",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.poids",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 660,
+        "y": 300,
+        "wires": [
+            [
+                "8ad0b12b8f310536"
+            ]
+        ]
+    },
+    {
+        "id": "875ce12faccac2c6",
+        "type": "debug",
+        "z": "1f6c818c0456a070",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 500,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "cbd8cc4d5c1176b2",
+        "type": "ui-button",
+        "z": "1f6c818c0456a070",
+        "group": "ad03b3540ab4cfce",
+        "name": "",
+        "label": "Ventilateur  ON/OFF",
+        "order": 5,
+        "width": 5,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 290,
+        "y": 420,
+        "wires": [
+            [
+                "d3db083a0944a894"
+            ]
+        ]
+    },
+    {
+        "id": "d3db083a0944a894",
+        "type": "function",
+        "z": "1f6c818c0456a070",
+        "name": "alternance ON/OFF",
+        "func": "let last = context.get('fanState') || 'OFF';\nlet next = (last === 'OFF') ? 'ON' : 'OFF';\ncontext.set('fanState', next);\nmsg.payload = next;\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 530,
+        "y": 460,
+        "wires": [
+            [
+                "26eddf1771f2a847"
+            ]
+        ]
+    },
+    {
+        "id": "0c7af18e1fcd916c",
+        "type": "function",
+        "z": "1f6c818c0456a070",
+        "name": "function 1",
+        "func": "if (typeof msg.payload === 'string') {\n    try {\n        msg.payload = JSON.parse(msg.payload);\n    } catch (e) {\n        node.error(\"JSON invalide : \" + msg.payload);\n        return null;\n    }\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 360,
+        "y": 160,
+        "wires": [
+            [
+                "c8ef86113f77be6c",
+                "875ce12faccac2c6",
+                "f7b5d955091e04b7",
+                "1e70597c888a9567"
+            ]
+        ]
+    },
+    {
+        "id": "090acbbe4edd59e3",
+        "type": "change",
+        "z": "1f6c818c0456a070",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "{\"temp\": payload.temp, \"hum\": payload.hum, \"poids\": payload.poids}",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 200,
+        "y": 880,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "d417fa9779a71b46",
+        "type": "ui-template",
+        "z": "1f6c818c0456a070",
+        "group": "ad03b3540ab4cfce",
+        "page": "",
+        "ui": "",
+        "name": "",
+        "order": 4,
+        "width": 12,
+        "height": "3",
+        "head": "",
+        "format": "<template>\n    <div :class=\"['alerte-banner', msg?.payload ? 'alerte-danger' : 'alerte-ok']\">\n        <span v-if=\"msg?.payload\">🚨 ALERTE : {{ msg.payload }}</span>\n        <span v-else>✅ Aucune alerte - Ruche normale</span>\n    </div>\n</template>\n\n<style scoped>\n    .alerte-banner {\n        padding: 14px 20px;\n        border-radius: 10px;\n        font-weight: 700;\n        font-size: 1.05rem;\n        text-align: center;\n        width: 100%;\n        transition: all 0.3s ease;\n    }\n    .alerte-danger {\n        background-color: #FEE2E2;\n        color: #B91C1C;\n        border: 2px solid #EF4444;\n    }\n    .alerte-ok {\n        background-color: #DCFCE7;\n        color: #15803D;\n        border: 2px solid #22C55E;\n    }\n</style>",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 420,
+        "y": 320,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ad03b3540ab4cfce",
+        "type": "ui-group",
+        "name": "Mesures",
+        "page": "e8a3e89cfb257199",
+        "width": 12,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "419b8927f8f9f43c",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "bbe7745d.ala.eu-central-1.emqxsl.com",
+        "port": "8883",
+        "tls": "5671fa4127c2ad6b",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": true,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "e8a3e89cfb257199",
+        "type": "ui-page",
+        "name": "Smart Beehive",
+        "ui": "d189030e2a5a7157",
+        "path": "/page1",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "8a3372af12def980",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "12"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": true
+    },
+    {
+        "id": "5671fa4127c2ad6b",
+        "type": "tls-config",
+        "name": "",
+        "certType": "files",
+        "cert": "",
+        "key": "",
+        "p12": "",
+        "p12name": "",
+        "ca": "",
+        "certname": "",
+        "keyname": "",
+        "caname": "",
+        "servername": "bbe7745d.ala.eu-central-1.emqxsl.com",
+        "verifyservercert": true,
+        "alpnprotocol": "",
+        "certEnv": "",
+        "keyEnv": "",
+        "caEnv": ""
+    },
+    {
+        "id": "d189030e2a5a7157",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "8a3372af12def980",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#292929",
+            "primary": "#0d74ce",
+            "bgPage": "#fafbee",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "047304be4824357a",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.37.0"
+        }
+    }
+]
